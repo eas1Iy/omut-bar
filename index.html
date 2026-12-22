@@ -3,57 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#08070d" />
+  <meta name="theme-color" content="#09090B" />
   <meta name="description" content="Электронный уголок потребителя бара «ОМУТ» (ООО «ДиВиСи», г. Лида). Свидетельство о регистрации, Торговый реестр, лицензия, реквизиты." />
   <title>ОМУТ BAR — Уголок потребителя</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Unbounded:wght@700;900&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="ambient-glow ambient-glow--magenta" aria-hidden="true"></div>
-  <div class="ambient-glow ambient-glow--violet" aria-hidden="true"></div>
-
-  <div class="app-shell">
-    <!-- HEADER -->
+  <div class="app-shell" id="appShell">
     <header class="header">
-      <div class="brand">
-        <div class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 88 20" class="brand__halo">
-            <ellipse cx="44" cy="10" rx="34" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" />
-          </svg>
-          <span class="brand__title">ОМУТ</span>
+      <div class="header__inner">
+        <div class="brand">
+          <span class="brand__title">ОМУТ<span class="brand__accent" aria-hidden="true"></span></span>
+          <p class="brand__meta">УГОЛОК ПОТРЕБИТЕЛЯ <span>// ООО «ДИВИСИ»</span></p>
         </div>
-        <div class="brand__meta">
-          <span class="brand__pill">Уголок потребителя</span>
-          <span class="brand__org">ООО «ДиВиСи» · г. Лида</span>
-        </div>
-      </div>
-
-      <div class="header__actions">
         <div class="view-switch" role="group" aria-label="Режим просмотра">
-          <button type="button" class="view-switch__btn is-active" data-view="book" aria-pressed="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            <span>Книжка</span>
-          </button>
-          <button type="button" class="view-switch__btn" data-view="feed" aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="7" rx="1"/><rect x="4" y="14" width="16" height="7" rx="1"/></svg>
-            <span>Лента</span>
-          </button>
+          <button type="button" class="view-switch__btn is-active" data-view="book" aria-pressed="true">Книжка</button>
+          <button type="button" class="view-switch__btn" data-view="feed" aria-pressed="false">Лента</button>
         </div>
       </div>
     </header>
-
-    <!-- NAVIGATION TABS -->
     <nav class="tabs-wrap" aria-label="Список документов">
-      <div class="tabs" id="docTabs" role="tablist"></div>
+      <div class="tabs" id="docTabs" role="tablist" aria-label="Документы"></div>
     </nav>
-
-    <!-- MAIN CONTENT -->
     <main class="main">
-      <!-- BOOK VIEW (SWIPEABLE) -->
       <section class="book-view" id="bookView" aria-label="Просмотр документов в режиме книжки">
         <div class="doc-header">
           <div class="doc-header__info">
@@ -61,56 +37,28 @@
             <h1 class="doc-header__title" id="docTitle"></h1>
             <p class="doc-header__subtitle" id="docSubtitle"></p>
           </div>
-          <div class="doc-header__counter" id="docCounter" aria-live="polite">1 / 4</div>
+          <div class="doc-header__counter" id="docCounter" aria-live="polite"></div>
         </div>
-
         <div class="stage" id="swipeStage">
-          <button type="button" class="stage__nav stage__nav--prev" id="prevBtn" aria-label="Предыдущий документ">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-
           <div class="stage__viewport" id="stageViewport">
             <div class="stage__track" id="stageTrack"></div>
           </div>
-
-          <button type="button" class="stage__nav stage__nav--next" id="nextBtn" aria-label="Следующий документ">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
         </div>
-
+        <div class="progress" aria-hidden="true"><div id="docProgress"></div></div>
         <div class="stage-bar">
-          <div class="dots" id="docDots" role="tablist" aria-label="Страницы"></div>
-          <button type="button" class="zoom-trigger" id="openZoomBtn">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            <span>Увеличить</span>
-          </button>
+          <button type="button" id="prevBtn" aria-label="Предыдущий документ">← Пред</button>
+          <button type="button" id="openZoomBtn">Увеличить [ + ]</button>
+          <button type="button" id="nextBtn" aria-label="Следующий документ">След →</button>
         </div>
-
-        <p class="swipe-hint">Свайпайте влево или вправо для перелистывания · Нажмите на документ для масштабирования</p>
+        <p class="swipe-hint">Нажмите на скан и разведите два пальца или прокрутите колесо мыши.</p>
       </section>
-
-      <!-- FEED VIEW (ALL DOCS VERTICALLY) -->
       <section class="feed-view is-hidden" id="feedView" aria-label="Все документы списком"></section>
-
-      <!-- PRIMARY ACTIONS -->
-      <section class="actions-bar">
-        <a class="btn btn--primary" id="downloadAllBtn" href="docs/omut-bar-documents.pdf" download="ОМУТ-Бар-Уголок-потребителя.pdf">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Скачать все документы (PDF)</span>
-        </a>
-        <button type="button" class="btn btn--secondary" id="copyDetailsBtn">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Скопировать реквизиты</span>
-        </button>
+      <section class="actions-bar" aria-label="Действия с документами">
+        <a class="btn btn--primary" id="downloadAllBtn" href="docs/omut-bar-documents.pdf" download="ОМУТ-Бар-Уголок-потребителя.pdf">Скачать всё одним PDF</a>
+        <button type="button" class="btn btn--secondary" id="copyDetailsBtn">Копировать реквизиты</button>
       </section>
-
-      <!-- LEGAL DETAILS CARD -->
       <section class="info-card" aria-labelledby="infoCardTitle">
-        <div class="info-card__head">
-          <h2 class="info-card__title" id="infoCardTitle">Сведения об организации</h2>
-          <span class="info-card__status">Актуально</span>
-        </div>
-
+        <div class="info-card__head"><h2 id="infoCardTitle">Реквизиты и сведения</h2><span aria-hidden="true">// ОМУТ</span></div>
         <dl class="info-grid">
           <div class="info-item">
             <dt>Наименование объекта</dt>
@@ -141,49 +89,30 @@
             <dd>Директор ООО «ДиВиСи» Дутко Денис Игоревич (Приказ № 1-О от 26.10.2026)</dd>
           </div>
         </dl>
-
-        <div class="info-note">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <p>Книга замечаний и предложений находится у администратора (на барной стойке) и предоставляется по первому требованию.</p>
-        </div>
+        <div class="info-note"><p>Книга замечаний и предложений находится у администратора (на барной стойке) и предоставляется по первому требованию.</p></div>
       </section>
+      <noscript><p class="info-note">Для просмотра сканов включите JavaScript. Все документы доступны по ссылке «Скачать всё одним PDF».</p></noscript>
     </main>
-
-    <footer class="footer">
-      <span>ОМУТ BAR · Электронный уголок потребителя</span>
-      <span>ООО «ДиВиСи» · УНП 592038984</span>
-    </footer>
+    <footer class="footer"><span>ОМУТ BAR · Электронный уголок потребителя</span><span>ООО «ДиВиСи» · УНП 592038984</span></footer>
   </div>
-
-  <!-- FULLSCREEN ZOOM LIGHTBOX -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Увеличенный просмотр документа">
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Увеличенный просмотр документа" inert>
     <div class="lightbox__bar">
-      <div class="lightbox__title-wrap">
-        <span class="lightbox__counter" id="lbCounter">1 / 4</span>
-        <span class="lightbox__title" id="lbTitle"></span>
-      </div>
+      <div class="lightbox__title-wrap"><span class="lightbox__counter" id="lbCounter"></span><span class="lightbox__title" id="lbTitle"></span></div>
       <div class="lightbox__controls">
         <button type="button" class="lb-btn" id="lbZoomOut" aria-label="Уменьшить">−</button>
-        <span class="lb-zoom-val" id="lbZoomVal">100%</span>
+        <output class="lb-zoom-val" id="lbZoomVal" aria-live="polite">100%</output>
         <button type="button" class="lb-btn" id="lbZoomIn" aria-label="Увеличить">+</button>
-        <button type="button" class="lb-btn lb-btn--close" id="lbClose" aria-label="Закрыть">✕</button>
+        <button type="button" class="lb-btn lb-btn--close" id="lbClose">Закрыть [ESC]</button>
       </div>
     </div>
-
-    <div class="lightbox__canvas" id="lbCanvas">
-      <img id="lbImage" src="" alt="" draggable="false" />
-    </div>
-
+    <div class="lightbox__canvas" id="lbCanvas" tabindex="0" aria-label="Скан документа; прокрутка доступна после увеличения"><img id="lbImage" alt="" draggable="false" /></div>
     <div class="lightbox__footer">
-      <button type="button" class="lb-nav-btn" id="lbPrev">← Назад</button>
-      <button type="button" class="lb-nav-btn" id="lbReset">Сброс зума</button>
-      <button type="button" class="lb-nav-btn" id="lbNext">Вперёд →</button>
+      <button type="button" id="lbPrev" aria-label="Предыдущий документ">←</button>
+      <button type="button" id="lbReset">Сброс</button>
+      <button type="button" id="lbNext" aria-label="Следующий документ">→</button>
     </div>
   </div>
-
-  <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script src="js/docs-config.js"></script>
   <script src="js/app.js"></script>
 </body>

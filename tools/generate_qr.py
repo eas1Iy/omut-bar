@@ -1,47 +1,46 @@
 #!/usr/bin/env python3
-"""
-Генератор статического векторного QR-кода (SVG + PNG) для наклейки в бар ОМУТ.
-Установка зависимостей: pip install qrcode[pil]
-Запуск: python generate_qr.py https://USERNAME.github.io/omut-bar/
-"""
-import sys
-import qrcode
-import qrcode.image.svg
+"""Создаёт QR-код для печати. Запуск из корня проекта: python tools/generate_qr.py"""
+
+import argparse
+from pathlib import Path
+from urllib.parse import urlsplit
+
+DEFAULT_URL = "https://eas1iy.github.io/omut-bar/"
+OUTPUT_DIR = Path(__file__).resolve().parent / "qr"
 
 
+# MARK: Генерация печатной и растровой версий одного QR-кода
 def main():
-    if len(sys.argv) < 2:
-        print("Использование: python generate_qr.py <URL_сайта>")
-        sys.exit(1)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url", nargs="?", default=DEFAULT_URL,
+                        help=f"Полный адрес сайта, по умолчанию {DEFAULT_URL}")
+    url = parser.parse_args().url.strip()
+    try:
+        parts = urlsplit(url)
+        valid = parts.scheme in ("https", "http") and parts.hostname and not parts.username
+        _ = parts.port
+    except ValueError:
+        valid = False
+    if not valid or any(char.isspace() for char in url):
+        parser.error(f"Укажите адрес сайта, например {DEFAULT_URL}")
 
-    url = sys.argv[1].strip()
+    try:
+        import qrcode
+        import PIL
+        from qrcode.image.svg import SvgPathFillImage
+    except ImportError:
+        parser.error('Установите зависимости командой python -m pip install "qrcode[pil]>=7.4"')
 
-    # 1. Векторный SVG для типографии (идеально резкий в любом размере)
-    factory = qrcode.image.svg.SvgPathImage
-    qr_svg = qrcode.QRCode(
-        version=None,
-        error_correction=qrcode.constants.ERROR_CORRECT_H,
-        box_size=12,
-        border=2,
-    )
-    qr_svg.add_data(url)
-    qr_svg.make(fit=True)
-    img_svg = qr_svg.make_image(image_factory=factory)
-    img_svg.save("omut-qr-print.svg")
-
-    # 2. Высококачественный PNG (черно-белый для максимальной считываемости в темноте бара)
-    qr_png = qrcode.QRCode(
-        version=None,
-        error_correction=qrcode.constants.ERROR_CORRECT_H,
-        box_size=24,
-        border=2,
-    )
-    qr_png.add_data(url)
-    qr_png.make(fit=True)
-    img_png = qr_png.make_image(fill_color="#08070d", back_color="#ffffff")
-    img_png.save("omut-qr-print.png")
-
-    print(f"Готово! Созданы omut-qr-print.svg и omut-qr-print.png для: {url}")
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H,
+                       box_size=24, border=4)
+    qr.add_data(url)
+    qr.make(fit=True)
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    svg = OUTPUT_DIR / "omut-qr-print.svg"
+    png = OUTPUT_DIR / "omut-qr-print.png"
+    qr.make_image(image_factory=SvgPathFillImage).save(str(svg))
+    qr.make_image(fill_color="black", back_color="white").save(png)
+    print(f"Адрес сайта: {url}\nДля печати: {svg}\nКартинка: {png}")
 
 
 if __name__ == "__main__":
