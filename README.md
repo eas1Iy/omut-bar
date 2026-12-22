@@ -1,4 +1,4 @@
-# ОМУТ — Уголок потребителя
+# Омут бар — Уголок потребителя
 
 [Открыть уголок потребителя](https://eas1iy.github.io/omut-bar/) · [Скачать все документы одним PDF](https://eas1iy.github.io/omut-bar/docs/omut-bar-documents.pdf)
 

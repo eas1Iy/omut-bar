@@ -25,10 +25,16 @@ button:disabled { color: var(--muted); cursor: default; }
 .header { border-bottom: 1px solid var(--line); }
 .header__inner, .tabs-wrap, .main, .footer { width: min(100% - 32px, 860px); margin-inline: auto; }
 .header__inner { padding-top: 32px; }
-.brand__title { display: inline-flex; align-items: flex-start; gap: 12px; font: 900 clamp(2.6rem, 8vw, 4.5rem)/1 var(--display); letter-spacing: -.075em; }
-.brand__accent { width: 9px; height: 9px; background: var(--accent); margin-top: 7px; }
-.brand__meta { margin: 16px 0 24px; color: var(--secondary); font: 400 .75rem/1.8 var(--mono); }
-.brand__meta span { white-space: nowrap; }
+.brand {
+  display: grid;
+  grid-template-columns: clamp(84px, 24vw, 132px) 1fr;
+  align-items: center;
+  column-gap: clamp(14px, 3vw, 26px);
+}
+.brand__logo { grid-row: span 2; aspect-ratio: 1.18; overflow: hidden; mix-blend-mode: screen; }
+.brand__logo img { display: block; width: 184%; height: auto; transform: translate(-23.5%, -27%); }
+.brand__title { align-self: end; font: 700 clamp(1rem, 4.7vw, 1.65rem)/1.2 var(--display); letter-spacing: -.035em; }
+.brand__meta { align-self: start; margin: 8px 0 0; color: var(--secondary); font: 400 .75rem/1.55 var(--mono); }
 .view-switch { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .view-switch__btn { position: relative; background: transparent; color: var(--secondary); }
 .view-switch__btn + button { border-left: 1px solid var(--line); }
@@ -106,11 +112,14 @@ button:disabled { color: var(--muted); cursor: default; }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 639px) {
   .header__inner { padding-top: 20px; }
-  .brand__meta { margin: 10px 0 16px; }
+  .brand { padding-bottom: 16px; }
   .main { padding-top: 20px; }
   .doc-header { gap: 10px; padding-bottom: 16px; }
   .doc-header__badge { margin-bottom: 6px; }
   .doc-header__subtitle { margin-top: 6px; }
+}
+@media (min-width: 640px) and (max-width: 719px) {
+  .brand { grid-template-columns: 102px 1fr; }
 }
 @media (min-width: 720px) {
   .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -118,7 +127,6 @@ button:disabled { color: var(--muted); cursor: default; }
 }
 @media (min-width: 640px) {
   .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 36px; }
-  .brand__meta { margin-bottom: 0; }
   .view-switch { border: 1px solid var(--line); flex-shrink: 0; }
   .view-switch__btn { padding-inline: 18px; }
   .main { padding-top: 40px; }
